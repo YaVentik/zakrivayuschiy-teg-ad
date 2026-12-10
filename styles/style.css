@@ -4,13 +4,353 @@
 ✦ like-icon — для svg-иконки анимированного сердца
 ✦ card__like-button — для кнопки Like рядом с иконкой
 ✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
 ✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
 */
 
 .page {
+  color: var(--text-color);
+  font-family: var(--main-font, sans-serif);
+  background-image: var(--bg-gradient);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-variation-settings: 'wght' var(--post_content-weight), 'slnt' 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 100px clamp(0rem, -8.143rem + 34.74vw, 23.125rem);
+  border: solid 2px #000;
+  padding: clamp(7.5rem, 7.324rem + 0.75vw, 8rem) 14px;
+  background-color: var(--bg-color);
+}
+
+.header__title {
+  font-family: var(--accent-font, fantasy);
+  font-weight: bold;
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+  text-transform: uppercase;
+}
+
+.header__subtitle {
+  font-family: var(--accent-font, fantasy);
+  font-weight: bold;
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+  text-transform: uppercase;
+}
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 50px;
+  list-style: none;
+}
+
+.post {
+  border: solid 2px #000;
+  background-color: var(--bg-color);
+}
+
+.post__title {
+  border-bottom: solid 2px #000;
+  padding: 4px 10px 6px;
+  font-weight: bold;
+  font-size: 18px;
+  font-variation-settings: 'wght' var(--post_title-weight);
+}
+
+.marked_picture {
+  position: relative;
+  max-height: clamp(23.438rem, 16.373rem + 30.14vw, 43.5rem);
+  overflow: hidden;
+}
+
+.picture__watermark {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.5;
+  font-family: var(--accent-font, fantasy);
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-shadow: 0 1px var(--label_shadow-color), 1px 0 var(--label_shadow-color), 0 -1px var(--label_shadow-color), -1px 0 var(--label_shadow-color);
+  inset-block-start: 25px;
+  inset-inline-end: 13px;
+  mix-blend-mode: hard-light;
+}
+
+@supports (-webkit-text-stroke: 1px var(--label_shadow-color)) {
+  .picture__watermark {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--label_shadow-color);
+  }
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.grayscale-filter {
+  filter: grayscale(0.7) opacity(0.7);
+}
+
+.brightness-filter {
+  filter: brightness(130%);
+}
+
+.saturate-filter {
+  filter: saturate(47%);
+}
+
+.invert-filter {
+  filter: invert(0.8);
+}
+
+.sepia-filter {
+  filter: sepia(85%);
+}
+
+.hue-rotate-filter {
+  filter: hue-rotate(-105deg);
+}
+
+.blur-filter {
+  filter: blur(0.2rem);
+}
+
+.post__content-block {
+  border-top: solid 2px #000;
+  padding: 25px;
+}
+
+.post__content {
+  margin-bottom: 27px;
+  font-size: 18px;
+  line-height: 21px;
+  font-variation-settings: 'wght' var(--post_content-weight);
+}
+
+.post__content:nth-last-child(1) {
+  margin-bottom: 0;
+}
+
+.post__buttons-block {
+  display: flex;
+  justify-content: end;
+  gap: 7px;
+  align-self: center;
+  margin: 0 25px 25px clamp(11.063rem, 3.91rem + 30.52vw, 31.375rem);
+}
+
+.card__icon-button {
+  border: none;
+  padding: 0;
+  background-color: var(--bg-color);
+  transition: 0.3s ease;
+  cursor: pointer;
+  max-block-size: 38px;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border: solid 2px #000;
+}
+
+.like-icon .core {
+  fill: transparent;
+  transition: fill 0.3s 0.03s linear;
+}
+
+.like-icon:hover .core {
+  fill: var(--contour-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon .main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.like-icon:hover .main-body {
+  fill: var(--contour-color);
+  transition: fill 0.3s 0.05s linear;
+}
+
+.like-icon:active .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon:active .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s 0.05s linear;
+}
+
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon.is-liked .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s 0.05s linear;
+}
+
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s 0.06s linear;
+}
+
+.like-icon.is-liked .heart {
+  transform-origin: center;
+  animation: scaling 0.3s 0.1s ease-in;
+}
+
+.like-icon.is-liked .sparks {
+  animation: flash 0.3s 0.3s ease-in;
+}
+
+.button {
+  position: relative;
+  display: block;
+  border: solid 2px #000;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.card__like-button {
+  min-width: 130px;
+  padding: 9px;
+  max-block-size: 38px;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 0 #000;
+}
+
+.button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  transition: translate 0.5s ease-in-out;
+  transform-origin: left;
+  translate: -100%;
+}
+
+.button:hover:before {
+  translate: 0%;
+}
+
+.card__save-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 100px;
+  padding: 15px 20.5px 19.5px;
+}
+
+.floppy__save-button {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: difference;
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: #FFF;
+  font-family: var(--accent-font, fantasy);
+  font-size: 14px;
+  line-height: 90%;
+  mix-blend-mode: difference;
+}
+
+.dialog-window[open] {
+  display: grid;
+  grid-template-columns: 39px auto;
+  justify-content: center;
+  align-items: center;
+  row-gap: 30px;
+  column-gap: 20px;
+  border: solid 2px #000;
+  padding: 30px;
+  background-color: var(--bg-color);
+  inline-size: clamp(21.063rem, 20.732rem + 1.41vw, 22rem);
+}
+
+.floppy__dialog-window {
+  grid-column: 1;
+  width: 39px;
+  height: 39px;
+}
+
+.submit-button__text {
+  font-family: var(--accent-font, fantasy);
+  font-size: 14px;
+  line-height: 150%;
+  text-transform: uppercase;
+}
+
+.submit-button {
+  grid-column: span 2;
+  max-height: 38px;
+  padding: 11px 114.5px;
+}
+
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+@media (width <= 376px) {
+  .header {
+    inline-size: 100%;
+  }
+  .posts-list {
+    inline-size: 100%;
+  }
+}
+
+@media (width >= 376px) {
+  .posts-list {
+    margin-right: clamp(0rem, -8.143rem + 34.74vw, 23.125rem);
+    margin-left: clamp(0rem, -8.143rem + 34.74vw, 23.125rem);
+  }
+  .picture__watermark {
+    inset-inline-end: 13px;
+  }
+  .card__save-button {
+    flex-direction: row;
+    padding: 15px 21px 15px 19px;
+  }
+  .floppy__save-button {
+    width: 21px;
+    height: 21px;
+  }
 }
